@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tushar Sinha | Digital Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/js/all.min.js"></script>
+<style>
+:root{--bg:#0F1320;--surface:#171C2E;--line:#2A3150;--text:#E9ECF6;--muted:#9AA3BF;--accent:#F0568B;--accent-ink:#1A0A12;--soft:#2A1A2C}
+[data-theme="light"]{--bg:#F7F5FA;--surface:#FFFFFF;--line:#DDD8E6;--text:#1B1630;--muted:#5E5877;--accent:#C4285F;--accent-ink:#FFFFFF;--soft:#FBE8EF}
+*{box-sizing:border-box}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Figtree',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;line-height:1.6;transition:background .25s,color .25s}
+h1,h2,h3{font-family:'Bricolage Grotesque','Trebuchet MS',Arial,sans-serif;line-height:1.1;margin:0}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+section{padding:72px 0;scroll-margin-top:76px}
+.h2{font-size:clamp(1.7rem,4vw,2.4rem);font-weight:800;letter-spacing:-.02em}
+.lead{color:var(--muted);max-width:60ch;margin-top:10px}
+header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav a.l{padding:6px 10px;border-radius:8px;color:var(--muted);font-weight:500;font-size:.95rem}
+.nav a.l:hover{color:var(--text);background:var(--surface)}
+.iconbtn{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:10px;font-weight:600;border:1px solid var(--line);background:var(--surface);cursor:pointer}
+.btn.pri{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn[aria-disabled="true"]{opacity:.6;cursor:default}
+#mobileNav{display:none;border-top:1px solid var(--line);background:var(--bg)}
+#mobileNav.open{display:block}
+#mobileNav a{display:block;padding:12px 20px;border-bottom:1px solid var(--line)}
+.chip{display:inline-block;padding:4px 12px;border-radius:999px;border:1px solid var(--line);font-size:.85rem;color:var(--muted);background:var(--surface)}
+.chip.acc{border-color:var(--accent);color:var(--accent)}
+.path{position:relative;padding-left:34px}
+.path:before{content:"";position:absolute;left:11px;top:10px;bottom:10px;width:2px;background:var(--line)}
+.step{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px;opacity:0;transform:translateY(8px);animation:in .5s ease forwards}
+.step:nth-child(2){animation-delay:.25s}.step:nth-child(3){animation-delay:.5s}
+.step:before{content:"";position:absolute;left:-30px;top:20px;width:12px;height:12px;border-radius:50%;background:var(--accent)}
+.step.later:before{background:var(--bg);border:2px solid var(--accent)}
+@keyframes in{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.step{animation:none;opacity:1;transform:none}}
+.tab{padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;font-weight:500;font-family:inherit}
+.tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.skill{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.seg{display:inline-block;width:26px;height:8px;border-radius:4px;margin-right:4px;border:1.5px solid var(--accent)}
+.seg.on{background:var(--accent)}.seg.off{border-color:var(--line)}
+.tl{position:relative;border-left:2px solid var(--line);margin-left:8px;padding-left:26px}
+.tl .it{position:relative;padding-bottom:26px}
+.tl .it:before{content:"";position:absolute;left:-35px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--accent)}
+.prj{display:grid;gap:6px;padding:18px 20px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px 14px 14px 6px;margin-bottom:12px}
+.cert{padding:16px;border:1.5px dashed var(--line);border-radius:12px;background:var(--surface)}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:.92rem}
+
+/* Typewriter roles */
+.ts-roles{--ts-text:#F6A5B8;--ts-cursor:#FF5C7A;display:flex;align-items:center;gap:.5em;min-height:2.2em;margin-top:16px;font-size:clamp(1.05rem,1.2vw + .85rem,1.45rem);font-weight:500;letter-spacing:.02em;color:var(--ts-text)}
+[data-theme="light"] .ts-roles{--ts-text:#B02A4E;--ts-cursor:#D6264F}
+.ts-prefix{color:var(--ts-cursor);opacity:.9;font-weight:600}
+.ts-text{white-space:nowrap;transition:opacity .45s ease}
+.ts-text.ts-fade{opacity:0}
+.ts-cursor{display:inline-block;width:2px;height:1.15em;margin-left:3px;background:var(--ts-cursor);box-shadow:0 0 10px color-mix(in srgb,var(--ts-cursor) 60%,transparent);animation:ts-blink 1.1s steps(1) infinite}
+@keyframes ts-blink{50%{opacity:0}}
+@media (max-width:480px){.ts-roles{min-height:3.2em;align-items:flex-start}.ts-text{white-space:normal}}
+@media (prefers-reduced-motion:reduce){.ts-cursor{animation:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap flex items-center justify-between h-[64px]">
+    <a href="#top" class="font-extrabold text-lg" style="font-family:'Bricolage Grotesque',Arial,sans-serif">Tushar Sinha</a>
+    <nav class="nav hidden md:flex items-center gap-1" aria-label="Main">
+      <a class="l" href="#about">Direction</a><a class="l" href="#roadmap">Roadmap</a><a class="l" href="#skills">Toolkit</a>
+      <a class="l" href="#projects">Build list</a><a class="l" href="#certs">Certifications</a><a class="l" href="#education">Education</a><a class="l" href="#contact">Contact</a>
+    </nav>
+    <div class="flex items-center gap-2">
+      <button class="iconbtn" id="themeBtn" aria-label="Switch to light theme"><i class="fa-solid fa-sun"></i></button>
+      <button class="iconbtn md:hidden" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">&#9776;</button>
+    </div>
+  </div>
+  <div id="mobileNav" class="md:hidden">
+    <a href="#about">Direction</a><a href="#roadmap">Roadmap</a><a href="#skills">Toolkit</a><a href="#projects">Build list</a><a href="#certs">Certifications</a><a href="#education">Education</a><a href="#contact">Contact</a>
+  </div>
+</header>
+
+<main id="top">
+<!-- HERO -->
+<section style="padding-top:56px">
+  <div class="wrap grid md:grid-cols-2 gap-10 items-center">
+    <div>
+      <div id="avatar" class="mb-6"></div>
+      <h1 style="font-size:clamp(2.6rem,8vw,4.6rem);font-weight:800;letter-spacing:-.03em">Tushar<br>Sinha</h1>
+      <div class="ts-roles" aria-live="off">
+        <span class="ts-prefix" aria-hidden="true">&gt;</span>
+        <span class="ts-text" id="ts-text" aria-label="Aspiring Cybersecurity Analyst, Future SOC Analyst, Network Security Enthusiast, IT Security Learner"></span><span class="ts-cursor" aria-hidden="true"></span>
+      </div>
+      <p class="mt-5 text-lg" style="max-width:46ch">BCA student building a path into cybersecurity: networks, Linux, Python and hands-on security labs.</p>
+      <div class="flex flex-wrap gap-2 mt-5">
+        <span class="chip acc">Cybersecurity Analyst</span><span class="chip acc">SOC Analyst</span><span class="chip">Network security</span><span class="chip">Application security</span>
+      </div>
+      <div class="flex flex-wrap gap-3 mt-7">
+        <a class="btn pri" href="#roadmap"><i class="fa-solid fa-route"></i> See my roadmap</a>
+        <a class="btn" href="#contact"><i class="fa-solid fa-envelope"></i> Get in touch</a>
+      </div>
+    </div>
+    <div class="path" aria-label="Career path">
+      <div class="step"><h3 class="text-lg font-bold">BCA, Lovely Professional University</h3><p class="text-sm" style="color:var(--muted)">Current programme. Expected graduation: 2029.</p></div>
+      <div class="step later"><h3 class="text-lg font-bold">MCA in Cybersecurity</h3><p class="text-sm" style="color:var(--muted)">Planned. Universities to be shortlisted.</p></div>
+      <div class="step later"><h3 class="text-lg font-bold">Cybersecurity Analyst</h3><p class="text-sm" style="color:var(--muted)">Target role. Dream company: Wipro.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap grid md:grid-cols-5 gap-10">
+    <div class="md:col-span-2"><h2 class="h2">Where I am headed</h2></div>
+    <div class="md:col-span-3 space-y-4">
+      <p>I want to understand how computer systems and networks are protected, and turn that interest into a career as a Cybersecurity Analyst or SOC Analyst.</p>
+      <p>The plan: complete my BCA, join an MCA in Cybersecurity, and build practical skills through lab projects, certifications and internships along the way.</p>
+      <div class="grid sm:grid-cols-2 gap-3 pt-2">
+        <div class="cert"><b>Placement target</b><p class="text-sm" style="color:var(--muted)">Cybersecurity role at Wipro, full-time, around INR 9 LPA (CTC) after MCA.</p></div>
+        <div class="cert"><b>Exam strategy</b><p class="text-sm" style="color:var(--muted)">MCA entrance preparation from Semester 5 (for example NIMCET and university tests), checked against official notices.</p></div>
+      </div>
+      <p class="text-sm" style="color:var(--muted)">Everything marked Planned or Target on this page is a goal, not something already completed.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section id="roadmap">
+  <div class="wrap">
+    <h2 class="h2">Roadmap</h2><p class="lead">Stage by stage, from first semester to the MCA placement drive.</p>
+    <div class="tl mt-10" id="tl"></div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="wrap">
+    <h2 class="h2">Toolkit</h2>
+    <p class="lead">Honest starting points and where I want to be by graduation. Security tools will be used only in authorised lab environments.</p>
+    <div class="flex flex-wrap gap-2 mt-7" role="tablist" id="tabs"></div>
+    <p class="text-sm mt-4" style="color:var(--muted)">Filled bar: where I am now. Outlined bar: target level.</p>
+    <div id="skillList" class="mt-2"></div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="wrap">
+    <h2 class="h2">Build list</h2>
+    <p class="lead">Projects I plan to build. None are finished yet, so no repositories are linked.</p>
+    <div class="mt-8" id="prj"></div>
+  </div>
+</section>
+
+<!-- CERTS -->
+<section id="certs">
+  <div class="wrap">
+    <h2 class="h2">Certifications</h2><p class="lead">All five are planned, one per term from Term 2 to Term 6.</p>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-8" id="certGrid"></div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="wrap">
+    <h2 class="h2">Education</h2>
+    <div class="grid md:grid-cols-2 gap-4 mt-8">
+      <div class="cert"><i class="fa-solid fa-graduation-cap" style="color:var(--accent)"></i> <b>Bachelor of Computer Applications (BCA)</b><p class="text-sm" style="color:var(--muted)">Lovely Professional University. Expected graduation: 2029.</p></div>
+      <div class="cert"><i class="fa-solid fa-user-shield" style="color:var(--accent)"></i> <b>MCA in Cybersecurity</b><p class="text-sm" style="color:var(--muted)">Planned, India. To be shortlisted on eligibility, curriculum, fees and placement support.</p></div>
+    </div>
+    <div class="mt-8">
+      <h3 class="text-xl font-bold">Professional development goals</h3>
+      <ul class="mt-3 space-y-2" style="color:var(--muted)">
+        <li><i class="fa-solid fa-flag" style="color:var(--accent)"></i> Play CTF events and beginner labs such as TryHackMe and Hack The Box</li>
+        <li><i class="fa-solid fa-flag" style="color:var(--accent)"></i> Attend cybersecurity workshops, seminars and webinars</li>
+        <li><i class="fa-solid fa-flag" style="color:var(--accent)"></i> Build a LinkedIn profile and a GitHub portfolio with lab write-ups</li>
+        <li><i class="fa-solid fa-flag" style="color:var(--accent)"></i> Connect with faculty, seniors, alumni and security professionals, and find a mentor</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap">
+    <h2 class="h2">Contact</h2><p class="lead">Happy to talk about cybersecurity, internships or study paths.</p>
+    <div class="flex flex-wrap gap-3 mt-8" id="contactBtns"></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap" id="foot"></div>
+</footer>
+
+<script>
+/* ---- Edit these values if anything changes ---- */
+var CONFIG = {
+  name: "Tushar Sinha",
+  email: "tusharsinha0023@gmail.com",
+  linkedin: "https://www.linkedin.com/in/tushar-sinha-478021448",
+  github: "https://github.com/tusharsinha0023-sketch",
+  photo: "data:image/jpeg;base64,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",
+  course: "Bachelor of Computer Applications (BCA)",
+  university: "Lovely Professional University",
+  section: "P124", roll: "20", reg: "12609286"
+};
+
+var skills = [
+  {n:"Programming fundamentals and problem solving", c:"Programming", now:1, nowL:"Beginner, learning", t:2},
+  {n:"Python scripting", c:"Programming", now:0, nowL:"Planned", t:2},
+  {n:"SQL and database security basics", c:"Programming", now:0, nowL:"Planned", t:2},
+  {n:"Computer networks and TCP/IP", c:"Foundations", now:1, nowL:"Beginner, learning", t:2},
+  {n:"Linux command line and OS fundamentals", c:"Foundations", now:1, nowL:"Beginner", t:2},
+  {n:"Technical report writing", c:"Foundations", now:1, nowL:"Beginner", t:3},
+  {n:"Web and application security basics", c:"Security", now:0, nowL:"Planned", t:2},
+  {n:"Kali Linux", c:"Security", now:0, nowL:"Planned, Term 3-4", t:null},
+  {n:"Nmap", c:"Security", now:0, nowL:"Planned, Term 3-4", t:null},
+  {n:"Wireshark", c:"Security", now:0, nowL:"Planned, Term 3-4", t:null},
+  {n:"Burp Suite", c:"Security", now:0, nowL:"Target, Term 5-6", t:null},
+  {n:"Metasploit", c:"Security", now:0, nowL:"Target, Term 5-6", t:null}
+];
+var tLabel = ["","Beginner","Intermediate","Advanced"];
+var roadmap = [
+ ["BCA Semester 1-2","Build strong programming and computer fundamentals, learn Linux commands, complete Cisco Networking Basics and keep a good CGPA."],
+ ["BCA Semester 3-4","Learn Python and SQL, work toward CompTIA Security+ and NPTEL Ethical Hacking, and build the first two lab projects. Start the GitHub portfolio."],
+ ["BCA Semester 5-6","Target internships: Cyber Security Intern (summer, Semester V, offline) and SOC Analyst Intern (winter, Semester VI, offline). Add AWS Cloud Security and the Google certificate, finish a BCA security project and prepare for MCA entrance exams."],
+ ["MCA Year 1","Study network security, cryptography and secure programming. Join CTFs and workshops."],
+ ["MCA Year 2","Complete a major security project, target another internship, practise interviews and prepare for the placement drive."]
+];
+var projects = [
+ ["Home Network Security Lab","Build a virtual lab, scan it with Nmap and analyse traffic with Wireshark.","Planned, Semester 3-4","Semester 3-4"],
+ ["Python Log Analyser","A Python script that finds failed logins and suspicious patterns in log files.","Planned, Semester 4","Semester 4"],
+ ["Web Vulnerability Assessment Report","Test an intentionally vulnerable app (for example DVWA) with Burp Suite and write up the findings.","Target, Semester 5","Semester 5"],
+ ["BCA Final Project: Security Monitoring Mini-SOC","Log collection, alert review and a short incident report.","Target, Semester 6","Semester 6"],
+ ["MCA Major Project: Security Monitoring and Incident Analysis","Deeper detection and incident-response work.","Target, MCA Year 2","MCA Year 2"]
+];
+var certs = [
+ ["Term 2","Networking Basics","Cisco"],["Term 3","CompTIA Security+","CompTIA"],["Term 4","Ethical Hacking","NPTEL"],
+ ["Term 5","Cloud Security","AWS"],["Term 6","Cybersecurity Professional Certificate","Google"]
+];
+var $ = function(s){return document.querySelector(s)};
+
+/* Avatar */
+(function(){
+  var a = $("#avatar");
+  if (CONFIG.photo) a.innerHTML = '<img src="'+CONFIG.photo+'" alt="Portrait of '+CONFIG.name+'" style="width:112px;height:112px;border-radius:50%;object-fit:cover;border:2px solid var(--accent)">';
+  else a.innerHTML = '<div aria-hidden="true" style="width:72px;height:72px;border-radius:50%;background:var(--soft);border:2px solid var(--accent);display:flex;align-items:center;justify-content:center;font-family:\'Bricolage Grotesque\',Arial,sans-serif;font-weight:800;font-size:1.5rem;color:var(--accent)">TS</div>';
+})();
+
+/* Roadmap */
+$("#tl").innerHTML = roadmap.map(function(r){return '<div class="it"><h3 class="text-xl font-bold">'+r[0]+'</h3><p style="color:var(--muted);max-width:68ch" class="mt-1">'+r[1]+'</p></div>'}).join("");
+
+/* Skills with filter tabs */
+var cats = ["All","Foundations","Programming","Security"], active = "All";
+function seg(s){
+  var h = "";
+  for (var i=1;i<=3;i++){ h += '<span class="seg '+(i<=s.now?'on':(s.t&&i<=s.t?'':'off'))+'"></span>'; }
+  return h;
+}
+function renderSkills(){
+  $("#tabs").innerHTML = cats.map(function(c){return '<button class="tab" role="tab" data-c="'+c+'" aria-selected="'+(c===active)+'">'+c+'</button>'}).join("");
+  $("#skillList").innerHTML = skills.filter(function(s){return active==="All"||s.c===active}).map(function(s){
+    var right = s.t ? '<div class="text-right"><div>'+seg(s)+'</div><div class="text-xs mt-1" style="color:var(--muted)">'+s.nowL+' &rarr; target '+tLabel[s.t]+'</div></div>'
+                    : '<span class="chip acc">'+s.nowL+'</span>';
+    return '<div class="skill"><span class="font-semibold">'+s.n+'</span>'+right+'</div>';
+  }).join("");
+}
+$("#tabs").addEventListener("click", function(e){var b=e.target.closest(".tab"); if(b){active=b.dataset.c; renderSkills();}});
+renderSkills();
+
+/* Projects, certs */
+$("#prj").innerHTML = projects.map(function(p){
+  return '<div class="prj"><div class="flex flex-wrap justify-between gap-2"><h3 class="text-lg font-bold">'+p[0]+'</h3><span class="chip acc">'+p[2]+'</span></div><p style="color:var(--muted)">'+p[1]+'</p><p class="text-sm"><i class="fa-brands fa-github"></i> Repository will be added in '+p[3]+'.</p></div>';
+}).join("");
+$("#certGrid").innerHTML = certs.map(function(c){
+  return '<div class="cert"><span class="chip">'+c[0]+'</span><h3 class="text-lg font-bold mt-3">'+c[1]+'</h3><p class="text-sm" style="color:var(--muted)">'+c[2]+'</p><span class="chip acc mt-3">Planned</span></div>';
+}).join("");
+
+/* Contact + footer */
+var cb = '<a class="btn pri" href="mailto:'+CONFIG.email+'"><i class="fa-solid fa-envelope"></i> Email me</a>';
+cb += CONFIG.linkedin ? '<a class="btn" href="'+CONFIG.linkedin+'" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>'
+                      : '<span class="btn" aria-disabled="true"><i class="fa-brands fa-linkedin"></i> LinkedIn coming soon</span>';
+cb += '<a class="btn" href="'+CONFIG.github+'" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> GitHub</a>';
+$("#contactBtns").innerHTML = cb;
+var f = ['<b style="color:var(--text)">'+CONFIG.name+'</b>', CONFIG.course, CONFIG.university];
+if (CONFIG.section) f.push("Section: "+CONFIG.section);
+if (CONFIG.roll) f.push("Roll No.: "+CONFIG.roll);
+if (CONFIG.reg) f.push("Reg. No.: "+CONFIG.reg);
+$("#foot").innerHTML = '<p>'+f.join(" &nbsp;|&nbsp; ")+'</p>';
+
+/* Theme toggle */
+var root = document.documentElement, tb = $("#themeBtn");
+tb.addEventListener("click", function(){
+  var light = root.getAttribute("data-theme") === "dark";
+  root.setAttribute("data-theme", light ? "light" : "dark");
+  tb.innerHTML = '<i class="fa-solid '+(light?'fa-moon':'fa-sun')+'"></i>';
+  tb.setAttribute("aria-label", light ? "Switch to dark theme" : "Switch to light theme");
+});
+
+/* Mobile menu */
+var mb = $("#menuBtn"), mn = $("#mobileNav");
+function setMenu(o){ mn.classList.toggle("open", o); mb.setAttribute("aria-expanded", o); mb.innerHTML = o ? "&#10005;" : "&#9776;"; mb.setAttribute("aria-label", o ? "Close menu" : "Open menu"); }
+mb.addEventListener("click", function(e){ e.stopPropagation(); setMenu(!mn.classList.contains("open")); });
+document.addEventListener("click", function(e){ if (mn.classList.contains("open") && !mn.contains(e.target) && !mb.contains(e.target)) setMenu(false); });
+document.addEventListener("keydown", function(e){ if (e.key === "Escape") setMenu(false); });
+
+/* Smooth scroll for all in-page links */
+var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+document.querySelectorAll('a[href^="#"]').forEach(function(a){
+  a.addEventListener("click", function(e){
+    var t = document.getElementById(a.getAttribute("href").slice(1));
+    if (!t) return;
+    e.preventDefault(); setMenu(false);
+    t.scrollIntoView({behavior: calm ? "auto" : "smooth", block: "start"});
+  });
+});
+</script>
+
+<script>
+/* Typewriter roles */
+(function(){
+  var titles=["Aspiring Cybersecurity Analyst","Future SOC Analyst","Network Security Enthusiast","IT Security Learner"];
+  var el=document.getElementById("ts-text"); if(!el) return;
+  var TYPE_MS=95, ERASE_MS=45, HOLD_MS=2200, GAP_MS=500, i=0, n=0;
+  var reduce=window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function wait(ms){return new Promise(function(r){setTimeout(r,ms)})}
+  async function typeLoop(){
+    while(true){
+      var t=titles[i];
+      for(n=1;n<=t.length;n++){el.textContent=t.slice(0,n);await wait(TYPE_MS)}
+      await wait(HOLD_MS);
+      for(n=t.length-1;n>=0;n--){el.textContent=t.slice(0,n);await wait(ERASE_MS)}
+      await wait(GAP_MS); i=(i+1)%titles.length;
+    }
+  }
+  async function fadeLoop(){
+    while(true){
+      el.textContent=titles[i]; el.classList.remove("ts-fade"); await wait(3000);
+      el.classList.add("ts-fade"); await wait(450); i=(i+1)%titles.length;
+    }
+  }
+  reduce?fadeLoop():typeLoop();
+})();
+</script>
+</body>
+</html>
